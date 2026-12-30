@@ -13,63 +13,27 @@ const TypingArea: React.FC<TypingAreaProps> = ({
   disqualified = false,
   finished = false,
 }) => {
-  return (
-    <div className="relative">
-      <textarea
-        className={`
-          w-full
-          rounded-lg
-          p-4
-          text-lg
-          font-mono
-          bg-background
-          text-accent
-          border-2
-          ${
-            disqualified
-              ? "border-incorrect"
-              : finished
-                ? "border-correct"
-                : "border-accent/50"
-          }
-          placeholder:text-text/50
-          focus:outline-none
-          focus:ring-2
-          focus:ring-accent
-          focus:border-accent
-          hover:border-accent
-          transition-all
-          duration-200
-          caret-accent
-          shadow-lg
-          ${disqualified || finished ? "opacity-60 cursor-not-allowed" : ""}
-        `}
-        rows={3}
-        value={typed}
-        onChange={handleTyping}
-        disabled={disqualified || finished}
-        placeholder={
-          disqualified
-            ? "❌ You are disqualified"
-            : finished
-              ? "✅ Finished! Great job!"
-              : "⌨️ Start typing..."
-        }
-      />
+  const locked = disqualified || finished;
 
-      {/* Status indicator */}
-      {(disqualified || finished) && (
-        <div
-          className={`absolute top-2 right-2 px-2 py-1 rounded text-xs font-mono font-bold ${
-            disqualified
-              ? "bg-incorrect text-background"
-              : "bg-correct text-background"
-          }`}
-        >
-          {disqualified ? "❌ DISQUALIFIED" : "✅ FINISHED"}
-        </div>
-      )}
-    </div>
+  return (
+    <textarea
+      className="w-full font-mono text-lg p-4 rounded-md bg-[#12121f] text-correct border-2 border-transparent focus:border-accent caret-accent placeholder:text-text disabled:opacity-60 disabled:cursor-not-allowed"
+      rows={3}
+      value={typed}
+      onChange={handleTyping}
+      disabled={locked}
+      autoFocus
+      spellCheck={false}
+      autoComplete="off"
+      autoCorrect="off"
+      autoCapitalize="off"
+      aria-label="Type the passage"
+      placeholder={
+        disqualified ? "You are disqualified from this race"
+        : finished ? "Finished"
+        : "Type the passage here"
+      }
+    />
   );
 };
 

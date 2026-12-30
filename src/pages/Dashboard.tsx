@@ -20,6 +20,7 @@ export default function Dashboard() {
   const [stats, setStats] = useState<any>(null);
   const [pastRaces, setPastRaces] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [joinCode, setJoinCode] = useState("");
 
   /* ---------------- USER ID + DISPLAY NAME ---------------- */
   useEffect(() => {
@@ -71,7 +72,7 @@ export default function Dashboard() {
   const handleJoinRoom = () => {
     if (!clerkId) return alert("User not authenticated");
 
-    const roomId = prompt("Enter Room ID");
+    const roomId = joinCode.trim();
     if (!roomId) return;
 
     socket.once("join-confirmed", () => {
@@ -170,32 +171,39 @@ export default function Dashboard() {
       <ReleaseNotesModal version="1.1.0" />
 
       <main className="flex flex-col items-center flex-1 gap-10 p-6">
-        <section className="flex flex-col items-center gap-4 mt-6">
-          <h1 className="text-6xl font-bold text-accent">RapidType</h1>
-          <p className="text-accent/80 text-lg text-center max-w-md">
-            <em>Test your typing speed and accuracy against friends.</em>
-          </p>
+        <section className="w-full max-w-3xl flex flex-col items-start gap-6 mt-10">
+          <h1 className="text-5xl sm:text-7xl font-extrabold text-accent leading-none">
+            Race your friends, word for word.
+          </h1>
+          <p className="text-lg">Open a room and share its ID, or join with one you were sent.</p>
+
+          <div className="flex flex-wrap gap-4 items-stretch">
+            <button
+              className="bg-accent text-background px-8 py-3 rounded-md font-semibold hover:brightness-110"
+              onClick={handleCreateRoom}
+            >
+              Create room
+            </button>
+            <div className="flex">
+              <input
+                className="w-44 px-3 rounded-l-md bg-[#12121f] text-correct font-mono"
+                value={joinCode}
+                onChange={(e) => setJoinCode(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleJoinRoom()}
+                placeholder="Room ID"
+                aria-label="Room ID"
+              />
+              <button
+                className="bg-[#e94560] text-background px-6 py-3 rounded-r-md font-semibold disabled:opacity-50"
+                onClick={handleJoinRoom}
+                disabled={!joinCode.trim()}
+              >
+                Join room
+              </button>
+            </div>
+          </div>
+          <HowToPlay />
         </section>
-
-        <HowToPlay />
-
-        <div className="flex flex-col sm:flex-row gap-6">
-          <button
-            className="bg-accent text-background px-8 py-4 rounded-lg font-semibold
-                       shadow-[0_0_20px_#FFEE63] hover:scale-105 transition-all"
-            onClick={handleCreateRoom}
-          >
-            Create Room
-          </button>
-
-          <button
-            className="bg-correct text-background px-8 py-4 rounded-lg font-semibold
-                       shadow-[0_0_20px_#E94560] hover:scale-105 transition-all"
-            onClick={handleJoinRoom}
-          >
-            Join Room
-          </button>
-        </div>
 
         {!loading && stats && <StatsHeader {...stats} />}
 

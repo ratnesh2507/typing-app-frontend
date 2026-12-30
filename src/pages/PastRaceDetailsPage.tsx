@@ -91,7 +91,7 @@ export default function PastRaceDetailsPage() {
       <div className="min-h-screen flex flex-col bg-background text-text">
         <Header username={displayName} />
         <div className="flex-1 flex items-center justify-center">
-          <p className="text-accent/60 text-lg font-mono">
+          <p className="text-accent/60 text-lg">
             Loading race details...
           </p>
         </div>
@@ -104,7 +104,7 @@ export default function PastRaceDetailsPage() {
       <div className="min-h-screen flex flex-col bg-background text-text">
         <Header username={displayName} />
         <div className="flex-1 flex items-center justify-center">
-          <p className="text-incorrect text-lg font-mono">
+          <p className="text-incorrect text-lg">
             {error ?? "Something went wrong"}
           </p>
         </div>
@@ -121,17 +121,17 @@ export default function PastRaceDetailsPage() {
       <main className="max-w-5xl mx-auto p-6 flex flex-col gap-6 flex-1">
         <Link
           to="/"
-          className="text-sm text-accent hover:text-correct transition-colors font-mono"
+          className="text-sm text-accent hover:text-correct transition-colors"
         >
           ← Back to Dashboard
         </Link>
 
         {/* Race Meta */}
         <div className="rounded-lg border-2 border-accent p-4 bg-background shadow-lg">
-          <div className="font-semibold font-mono text-accent text-lg">
+          <div className="font-semibold text-accent text-lg">
             Race {race.room_id}
           </div>
-          <div className="text-sm text-text/80 font-mono">
+          <div className="text-sm text-text/80">
             {formatDate(race.started_at)} • Duration{" "}
             {getDuration(race.started_at, race.finished_at)} •{" "}
             {race.total_players} players
@@ -140,10 +140,10 @@ export default function PastRaceDetailsPage() {
 
         {/* Race Text Display */}
         <div className="rounded-lg border-2 border-accent/50 p-4 bg-background/50 shadow-lg">
-          <h3 className="text-accent font-mono font-semibold mb-2 text-lg">
-            📝 Race Text
+          <h3 className="text-accent font-semibold mb-2 text-lg">
+            Race Text
           </h3>
-          <p className="text-text text-sm font-mono leading-relaxed">
+          <p className="text-text text-sm leading-relaxed">
             {race.text}
           </p>
         </div>

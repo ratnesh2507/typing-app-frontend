@@ -46,7 +46,7 @@ const RaceResultCard: React.FC<RaceResultCardProps> = ({
       ? "text-correct"
       : "text-text";
 
-  const statusEmoji = disqualified ? "❌" : finished ? "✅" : "⏸️";
+  const statusEmoji = disqualified ? "" : finished ? "" : "";
 
   const formattedFinishTime =
     finishTime && finished && !disqualified
@@ -60,17 +60,17 @@ const RaceResultCard: React.FC<RaceResultCardProps> = ({
                  bg-background
                  border-2 border-accent/50
                  shadow-lg
-                 hover:shadow-[0_10px_30px_rgba(255,238,99,0.4)]
+                
                  hover:border-accent
                  hover:-translate-y-1
-                 hover:scale-[1.02]
+                
                  transition-all duration-300
-                 font-mono"
+                "
     >
       {/* Header */}
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg font-bold text-accent flex items-center gap-2">
-          🏁 Race #{raceId}
+          Race #{raceId}
         </h3>
         <span
           className={`text-sm font-semibold flex items-center gap-1 ${statusColor}`}
@@ -82,18 +82,18 @@ const RaceResultCard: React.FC<RaceResultCardProps> = ({
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4 text-sm">
         <div className="flex items-center gap-2">
-          <span className="text-text">⚡ WPM:</span>
+          <span className="text-text">WPM:</span>
           <span className="font-bold text-accent">{wpm}</span>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-text">🎯 Accuracy:</span>
+          <span className="text-text">Accuracy:</span>
           <span className="font-bold text-accent">{accuracy}%</span>
         </div>
 
         {formattedFinishTime && (
           <div className="col-span-2 flex items-center gap-2 text-text pt-2 border-t border-accent/30">
-            <span>🕐 Finished at:</span>
+            <span>Finished at:</span>
             <span className="font-semibold text-accent">
               {formattedFinishTime}
             </span>
@@ -103,7 +103,7 @@ const RaceResultCard: React.FC<RaceResultCardProps> = ({
         {cheatFlags.length > 0 && (
           <div className="col-span-2 mt-2 p-2 rounded-md bg-incorrect/20 border border-incorrect">
             <p className="text-incorrect text-xs font-semibold flex items-center gap-1">
-              ⚠️ Flags:{" "}
+              Flags:{" "}
               <span className="font-normal">{cheatFlags.join(", ")}</span>
             </p>
           </div>

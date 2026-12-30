@@ -38,14 +38,13 @@ const PastRaceUserSummary: React.FC<PastRaceUserSummaryProps> = ({
 }) => {
   return (
     <div className="rounded-lg border-2 border-accent p-6 bg-background shadow-xl">
-      <h2 className="text-xl font-bold font-mono mb-4 text-accent flex items-center gap-2">
-        📊 Your Performance
-        <span className="w-2 h-2 bg-accent animate-pulse inline-block"></span>
+      <h2 className="text-xl font-bold mb-4 text-accent flex items-center gap-2">
+        Your Performance
       </h2>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Stat label="WPM" value={participant.wpm} emoji="⚡" />
-        <Stat label="Accuracy" value={`${participant.accuracy}%`} emoji="🎯" />
+        <Stat label="WPM" value={participant.wpm} emoji="" />
+        <Stat label="Accuracy" value={`${participant.accuracy}%`} emoji="" />
         <Stat
           label="Status"
           value={
@@ -56,7 +55,7 @@ const PastRaceUserSummary: React.FC<PastRaceUserSummaryProps> = ({
                 : "—"
           }
           emoji={
-            participant.disqualified ? "❌" : participant.finished ? "✅" : "⏳"
+            participant.disqualified ? "" : participant.finished ? "" : ""
           }
           statusColor={
             participant.disqualified
@@ -71,14 +70,14 @@ const PastRaceUserSummary: React.FC<PastRaceUserSummaryProps> = ({
           value={
             participant.finish_time ? formatDate(participant.finish_time) : "—"
           }
-          emoji="🕐"
+          emoji=""
         />
       </div>
 
       {participant.cheat_flags.length > 0 && (
         <div className="mt-4 p-3 rounded-md bg-incorrect/20 border border-incorrect">
-          <div className="text-sm font-mono font-semibold text-incorrect flex items-center gap-2">
-            ⚠️ Cheat Flags:
+          <div className="text-sm font-semibold text-incorrect flex items-center gap-2">
+            Cheat Flags:
             <span className="font-normal">
               {participant.cheat_flags.join(", ")}
             </span>
@@ -107,13 +106,13 @@ function Stat({
   statusColor?: string;
 }) {
   return (
-    <div className="rounded-md border-2 border-accent/50 p-3 text-center bg-background hover:border-accent hover:scale-105 transition-all shadow-md">
-      <div className="text-xs font-mono text-text mb-1 flex items-center justify-center gap-1">
+    <div className="rounded-md border-2 border-accent/50 p-3 text-center bg-background hover:border-accent transition-all shadow-md">
+      <div className="text-xs text-text mb-1 flex items-center justify-center gap-1">
         {emoji && <span>{emoji}</span>}
         {label}
       </div>
       <div
-        className={`text-lg font-bold font-mono ${statusColor || "text-accent"}`}
+        className={`text-lg font-bold ${statusColor || "text-accent"}`}
       >
         {value}
       </div>

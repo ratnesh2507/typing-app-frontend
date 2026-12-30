@@ -44,11 +44,11 @@ function App() {
           toastOptions={{
             duration: 1500,
             style: {
-              background: "#1A1A2E", // Deep Navy
-              color: "#FFEE63", // Cyber Yellow
-              fontFamily: "'JetBrains Mono', monospace",
+              background: "#12121f", // Deep Navy
+              color: "#ffee63", // Cyber Yellow
+              fontFamily: "'Bricolage Grotesque', sans-serif",
               fontWeight: 500,
-              boxShadow: "0 0 10px #FFEE63, 0 0 20px #FFEE63",
+              boxShadow: "0 0 10px #ffee63, 0 0 20px #ffee63",
             },
           }}
         />

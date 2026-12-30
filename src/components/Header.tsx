@@ -18,7 +18,7 @@ const Header: React.FC<HeaderProps> = ({ username }) => {
     <header className="flex items-center justify-between p-4 bg-background border-b border-accent shadow-lg">
       {/* Title */}
       <h1
-        className="text-3xl font-bold font-mono text-accent cursor-pointer transition-colors duration-300 hover:text-correct"
+        className="text-3xl font-bold text-accent cursor-pointer transition-colors duration-300 hover:text-correct"
         onClick={() => navigate("/")}
       >
         RapidType
@@ -27,10 +27,10 @@ const Header: React.FC<HeaderProps> = ({ username }) => {
       {/* Auth-controlled UI */}
       <SignedIn>
         <div className="flex items-center gap-4">
-          <p className="font-mono text-text">Hello, {username ?? "Racer"}</p>
+          <p className=" text-text">Hello, {username ?? "Racer"}</p>
 
           <SignOutButton>
-            <button className="px-4 py-2 rounded-lg bg-correct text-background font-mono transition-all duration-200 hover:brightness-110">
+            <button className="px-4 py-2 rounded-lg bg-correct text-background transition-all duration-200 hover:brightness-110">
               Sign Out
             </button>
           </SignOutButton>
@@ -39,7 +39,7 @@ const Header: React.FC<HeaderProps> = ({ username }) => {
 
       <SignedOut>
         <SignInButton>
-          <button className="px-4 py-2 rounded-lg bg-accent text-background font-mono transition-all duration-200 hover:brightness-110">
+          <button className="px-4 py-2 rounded-lg bg-accent text-background transition-all duration-200 hover:brightness-110">
             Sign In
           </button>
         </SignInButton>

@@ -9,17 +9,17 @@ interface PodiumProps {
 const podiumStyles = [
   {
     base: "bg-correct",
-    glow: "shadow-[0_0_25px_rgba(233,69,96,0.8)]",
+    glow: "",
     ring: "ring-2 ring-correct",
   },
   {
     base: "bg-accent",
-    glow: "shadow-[0_0_20px_rgba(255,238,99,0.8)]",
+    glow: "",
     ring: "ring-2 ring-accent",
   },
   {
     base: "bg-incorrect",
-    glow: "shadow-[0_0_20px_rgba(0,209,255,0.8)]",
+    glow: "",
     ring: "ring-2 ring-incorrect",
   },
 ];
@@ -44,29 +44,29 @@ export default function Podium({ winners, currentUsername }: PodiumProps) {
                 style.glow
               } ${
                 style.ring
-              } flex items-end justify-center transition-transform duration-300 hover:scale-110 ${
+              } flex items-end justify-center transition-transform duration-300 ${
                 isCurrent
-                  ? "ring-4 ring-accent shadow-[0_0_30px_rgba(255,238,99,1)]"
+                  ? "ring-4 ring-accent"
                   : ""
               }`}
             >
-              <span className="mb-2 text-background font-mono font-bold text-lg">
+              <span className="mb-2 text-background font-bold text-lg">
                 {player.wpm} WPM
               </span>
             </div>
 
             {/* Username */}
             <span
-              className={`mt-3 font-mono font-semibold ${
+              className={`mt-3 font-semibold ${
                 isCurrent ? "text-accent" : "text-text"
               }`}
             >
               {player.username}
-              {isCurrent && " 👤"}
+              {isCurrent && " "}
             </span>
 
             {/* Medal */}
-            <span className="text-3xl mt-1">{["🥇", "🥈", "🥉"][index]}</span>
+            <span className="text-3xl mt-1">{["1st", "2nd", "3rd"][index]}</span>
           </div>
         );
       })}

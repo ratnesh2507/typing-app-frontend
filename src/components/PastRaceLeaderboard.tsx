@@ -16,8 +16,8 @@ const PastRaceLeaderboard: React.FC<PastRaceLeaderboardProps> = ({
 }) => {
   return (
     <div className="rounded-lg border-2 border-accent bg-background shadow-xl">
-      <h2 className="text-xl font-bold font-mono p-4 border-b-2 border-accent text-accent">
-        🏆 Leaderboard
+      <h2 className="text-xl font-bold p-4 border-b-2 border-accent text-accent">
+        Leaderboard
       </h2>
 
       <div className="divide-y divide-accent/30">
@@ -30,7 +30,7 @@ const PastRaceLeaderboard: React.FC<PastRaceLeaderboardProps> = ({
           return (
             <div
               key={participantId}
-              className={`p-4 flex items-center justify-between font-mono transition-all hover:bg-accent/10 ${
+              className={`p-4 flex items-center justify-between transition-all hover:bg-accent/10 ${
                 isYou ? "bg-accent/20 border-l-4 border-accent" : ""
               }`}
             >
@@ -40,13 +40,7 @@ const PastRaceLeaderboard: React.FC<PastRaceLeaderboardProps> = ({
                     isTopThree ? "bg-accent text-background" : "text-text"
                   }`}
                 >
-                  {idx === 0
-                    ? "🥇"
-                    : idx === 1
-                      ? "🥈"
-                      : idx === 2
-                        ? "🥉"
-                        : idx + 1}
+                  {idx + 1}
                 </div>
 
                 <div>
@@ -57,9 +51,9 @@ const PastRaceLeaderboard: React.FC<PastRaceLeaderboardProps> = ({
 
                   <div className="text-xs text-text">
                     {p.disqualified ? (
-                      <span className="text-incorrect">❌ Disqualified</span>
+                      <span className="text-incorrect">Disqualified</span>
                     ) : (
-                      <span className="text-correct">✓ Finished</span>
+                      <span className="text-correct">Finished</span>
                     )}
                   </div>
                 </div>

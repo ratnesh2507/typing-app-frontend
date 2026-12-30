@@ -19,7 +19,7 @@ export default function Auth() {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-accent font-mono">Loading...</p>
+          <p className="text-accent">Loading...</p>
         </div>
       </div>
     );
@@ -34,12 +34,12 @@ export default function Auth() {
 
       {/* Header */}
       <div className="text-center mb-8 z-10">
-        <h1 className="text-5xl font-bold font-mono text-accent mb-3 flex items-center justify-center gap-3">
-          <span>⚡</span>
+        <h1 className="text-5xl font-bold text-accent mb-3 flex items-center justify-center gap-3">
+          <span></span>
           RapidType
-          <span>⚡</span>
+          <span></span>
         </h1>
-        <p className="text-text font-mono text-lg">
+        <p className="text-text text-lg">
           {showSignUp
             ? "Create your account to start racing"
             : "Welcome back, racer!"}
@@ -57,19 +57,19 @@ export default function Auth() {
               elements: {
                 rootBox: "mx-auto",
                 card: "bg-background shadow-none",
-                headerTitle: "text-accent font-mono",
-                headerSubtitle: "text-text font-mono",
+                headerTitle: "text-accent",
+                headerSubtitle: "text-text",
                 socialButtonsBlockButton:
-                  "border-accent/50 hover:border-accent text-accent font-mono",
+                  "border-accent/50 hover:border-accent text-accent",
                 formButtonPrimary:
-                  "bg-accent text-background hover:bg-accent/90 font-mono font-bold",
-                footerActionLink: "text-accent hover:text-accent/80 font-mono",
-                formFieldLabel: "text-text font-mono",
+                  "bg-accent text-background hover:bg-accent/90 font-bold",
+                footerActionLink: "text-accent hover:text-accent/80",
+                formFieldLabel: "text-text",
                 formFieldInput:
-                  "bg-background border-accent/50 text-accent focus:border-accent font-mono",
-                identityPreviewText: "text-accent font-mono",
+                  "bg-background border-accent/50 text-accent focus:border-accent",
+                identityPreviewText: "text-accent",
                 identityPreviewEditButton:
-                  "text-accent hover:text-accent/80 font-mono",
+                  "text-accent hover:text-accent/80",
               },
             }}
           />
@@ -82,19 +82,19 @@ export default function Auth() {
               elements: {
                 rootBox: "mx-auto",
                 card: "bg-background shadow-none",
-                headerTitle: "text-accent font-mono",
-                headerSubtitle: "text-text font-mono",
+                headerTitle: "text-accent",
+                headerSubtitle: "text-text",
                 socialButtonsBlockButton:
-                  "border-accent/50 hover:border-accent text-accent font-mono",
+                  "border-accent/50 hover:border-accent text-accent",
                 formButtonPrimary:
-                  "bg-accent text-background hover:bg-accent/90 font-mono font-bold",
-                footerActionLink: "text-accent hover:text-accent/80 font-mono",
-                formFieldLabel: "text-text font-mono",
+                  "bg-accent text-background hover:bg-accent/90 font-bold",
+                footerActionLink: "text-accent hover:text-accent/80",
+                formFieldLabel: "text-text",
                 formFieldInput:
-                  "bg-background border-accent/50 text-accent focus:border-accent font-mono",
-                identityPreviewText: "text-accent font-mono",
+                  "bg-background border-accent/50 text-accent focus:border-accent",
+                identityPreviewText: "text-accent",
                 identityPreviewEditButton:
-                  "text-accent hover:text-accent/80 font-mono",
+                  "text-accent hover:text-accent/80",
               },
             }}
           />
@@ -103,7 +103,7 @@ export default function Auth() {
 
       {/* Toggle Button */}
       <button
-        className="mt-6 px-6 py-3 bg-background border-2 border-accent text-accent font-mono font-semibold rounded-lg hover:bg-accent hover:text-background transition-all duration-200 hover:scale-105 shadow-lg z-10"
+        className="mt-6 px-6 py-3 bg-background border-2 border-accent text-accent font-semibold rounded-lg hover:bg-accent hover:text-background transition-all duration-200 shadow-lg z-10"
         onClick={() => setShowSignUp(!showSignUp)}
       >
         {showSignUp
@@ -112,9 +112,9 @@ export default function Auth() {
       </button>
 
       {/* Footer */}
-      <div className="mt-8 text-center text-text/70 font-mono text-sm z-10">
-        <p>Race against players worldwide 🌍</p>
-        <p className="mt-1">Improve your typing speed ⚡</p>
+      <div className="mt-8 text-center text-text/70 text-sm z-10">
+        <p>Race against players worldwide </p>
+        <p className="mt-1">Improve your typing speed </p>
       </div>
     </div>
   );

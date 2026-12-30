@@ -1,89 +1,33 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Red+Hat+Mono:wght@400;600&display=swap");
 @import "tailwindcss";
 
-/* Tailwind v4 theme configuration */
 @theme {
-  /* Define colors as utility classes */
-  --color-background: #1a1a2e;
-  --color-text: #6b728e;
-  --color-correct: #e94560;
-  --color-incorrect: #00d1ff;
-  --color-accent: #ffee63;
-
-  /* Font family */
-  --font-family-mono: "JetBrains Mono", monospace;
+  --color-background: #1a1a2e; /* cobalt track */
+  --color-text: #9aa0bd;       /* secondary */
+  --color-correct: #ffffff;    /* typed right */
+  --color-incorrect: #00d1ff;  /* typed wrong */
+  --color-accent: #ffee63;     /* caret, primary action */
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
 }
 
-/* Make colors available as utility classes */
-@layer utilities {
-  .bg-background {
-    background-color: var(--color-background);
-  }
-  .bg-text {
-    background-color: var(--color-text);
-  }
-  .bg-correct {
-    background-color: var(--color-correct);
-  }
-  .bg-incorrect {
-    background-color: var(--color-incorrect);
-  }
-  .bg-accent {
-    background-color: var(--color-accent);
-  }
+body { background: var(--color-background); color: var(--color-text); font-family: var(--font-sans); }
+h1, h2, h3 { letter-spacing: -0.02em; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 
-  .text-background {
-    color: var(--color-background);
-  }
-  .text-text {
-    color: var(--color-text);
-  }
-  .text-correct {
-    color: var(--color-correct);
-  }
-  .text-incorrect {
-    color: var(--color-incorrect);
-  }
-  .text-accent {
-    color: var(--color-accent);
-  }
+.passage { font-family: var(--font-mono); font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.75; color: #6b728e; }
+.passage .ok { color: var(--color-correct); }
+.passage .bad { color: var(--color-background); background: var(--color-incorrect); }
+.passage .caret { background: var(--color-accent); color: var(--color-background); }
 
-  .border-background {
-    border-color: var(--color-background);
-  }
-  .border-text {
-    border-color: var(--color-text);
-  }
-  .border-correct {
-    border-color: var(--color-correct);
-  }
-  .border-incorrect {
-    border-color: var(--color-incorrect);
-  }
-  .border-accent {
-    border-color: var(--color-accent);
-  }
-}
+.lane-track { position: relative; height: 0.75rem; margin-right: 1rem; background: #12121f; }
+.lane-track::after { content: ""; position: absolute; top: -0.4rem; bottom: -0.4rem; right: -1rem; width: 1rem;
+  background: repeating-conic-gradient(#ffffff 0 25%, #12121f 0 50%) 0 0 / 0.5rem 0.5rem; }
+.lane-fill { height: 100%; transition: width 0.3s ease-out; }
 
-/* Global styles */
-body {
-  background-color: var(--color-background);
-  color: var(--color-text);
-  font-family: var(--font-family-mono);
-}
-
-/* Animations */
-@keyframes podium-rise {
-  0% {
-    transform: translateY(40px) scale(0.95);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
-}
-
-.animate-podium {
-  animation: podium-rise 0.6s ease-out forwards;
+@keyframes podium-rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animate-podium { animation: podium-rise 0.6s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
 }

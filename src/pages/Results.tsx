@@ -50,15 +50,13 @@ export default function Results() {
     if (!state) navigate("/", { replace: true });
   }, [state, navigate]);
 
-  if (!state) return null;
-
   /* =========================
      USER IDENTITY
   ========================= */
-  const currentClerkId = state.clerkId || user?.id;
+  const currentClerkId = state?.clerkId || user?.id;
   const currentUsername = user?.username || user?.firstName || "Guest";
 
-  const userList = Object.values(state.users);
+  const userList = Object.values(state?.users ?? {});
 
   /* =========================
      PODIUM DATA
@@ -109,13 +107,15 @@ export default function Results() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  if (!state) return null;
+
   /* =========================
      UI
   ========================= */
   return (
     <>
       <SignedIn>
-        {/* 🎉 Confetti */}
+        {/* Confetti */}
         {showConfetti && (
           <Confetti
             width={dimensions.width}
@@ -123,20 +123,20 @@ export default function Results() {
             numberOfPieces={200}
             gravity={0.35}
             recycle={false}
-            colors={["#E94560", "#FFEE63", "#00D1FF"]}
+            colors={["#e94560", "#ffee63", "#00d1ff"]}
           />
         )}
 
-        <div className="w-screen h-screen flex flex-col bg-background text-text overflow-hidden">
+        <div className="min-h-screen flex flex-col bg-background text-text">
           <Header username={currentUsername} />
 
-          <main className="flex flex-col items-center p-6 gap-8 w-full overflow-y-auto">
+          <main className="flex flex-col items-center p-6 gap-8 w-full">
             {/* Title */}
-            <h2 className="text-4xl font-bold font-mono tracking-wide text-accent">
+            <h2 className="text-4xl font-bold tracking-wide text-accent">
               Race Results
             </h2>
 
-            {/* 🏆 Podium */}
+            {/* Podium */}
             {podiumWinners.length > 0 ? (
               <Podium
                 winners={podiumWinners}
@@ -157,7 +157,7 @@ export default function Results() {
 
               {/* Right Column */}
               <div className="w-full max-w-md flex flex-col gap-3 max-h-[70vh] overflow-y-auto">
-                <h2 className="text-4xl font-bold font-mono tracking-wide text-accent">
+                <h2 className="text-4xl font-bold tracking-wide text-accent">
                   Players List
                 </h2>
 
@@ -187,7 +187,7 @@ export default function Results() {
             {/* Actions */}
             <button
               onClick={() => navigate("/")}
-              className="px-8 py-3 rounded-lg font-mono shadow-[0_0_20px_#E94560] font-semibold bg-accent text-background hover:shadow-xl hover:scale-105 transition-all duration-200"
+              className="px-8 py-3 rounded-lg font-semibold bg-accent text-background hover:shadow-xl transition-all duration-200"
             >
               Back to Dashboard
             </button>

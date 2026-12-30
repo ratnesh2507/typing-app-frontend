@@ -58,31 +58,30 @@ const RaceSummaryCard: React.FC<RaceSummaryCardProps> = ({ users }) => {
 
   return (
     <div className="bg-background text-text rounded-xl p-6 shadow-xl border-2 border-accent w-full max-w-md">
-      <h3 className="text-2xl font-bold font-mono mb-6 text-accent flex items-center gap-2">
-        📊 Race Summary
-        <span className="w-2 h-2 bg-accent animate-pulse inline-block"></span>
+      <h3 className="text-2xl font-bold mb-6 text-accent flex items-center gap-2">
+        Race Summary
       </h3>
 
       <div className="flex flex-col gap-4 mb-6">
         <div className="flex justify-between items-center p-2 rounded-lg bg-background border border-accent/30 hover:border-accent transition-colors">
-          <span className="text-text font-mono">⚡ Average WPM:</span>
+          <span className="text-text">Average WPM:</span>
           <span className="font-bold text-accent">{stats.avgWPM}</span>
         </div>
 
         <div className="flex justify-between items-center p-2 rounded-lg bg-background border border-accent/30 hover:border-accent transition-colors">
-          <span className="text-text font-mono">🏆 Fastest Typist:</span>
+          <span className="text-text">Fastest Typist:</span>
           <span className="font-bold text-accent">
             {stats.fastestUser} ({stats.fastestWPM} WPM)
           </span>
         </div>
 
         <div className="flex justify-between items-center p-2 rounded-lg bg-background border border-accent/30 hover:border-accent transition-colors">
-          <span className="text-text font-mono">👥 Total Participants:</span>
+          <span className="text-text">Total Participants:</span>
           <span className="font-bold text-accent">{stats.totalUsers}</span>
         </div>
 
         <div className="flex justify-between items-center p-2 rounded-lg bg-background border border-accent/30 hover:border-accent transition-colors">
-          <span className="text-text font-mono">✅ Finished:</span>
+          <span className="text-text">Finished:</span>
           <span className="font-bold text-accent">
             {stats.finishedUsers} ({stats.completionRate}%)
           </span>
@@ -99,30 +98,30 @@ const RaceSummaryCard: React.FC<RaceSummaryCardProps> = ({ users }) => {
             >
               <XAxis
                 dataKey="username"
-                tick={{ fontSize: 12, fill: "#6B728E" }}
+                tick={{ fontSize: 12, fill: "#9aa0bd" }}
                 interval={0}
                 angle={-20}
                 textAnchor="end"
               />
-              <YAxis tick={{ fontSize: 12, fill: "#6B728E" }} />
+              <YAxis tick={{ fontSize: 12, fill: "#9aa0bd" }} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#1A1A2E",
-                  border: "2px solid #FFEE63",
+                  backgroundColor: "#12121f",
+                  border: "2px solid #ffee63",
                   borderRadius: "8px",
-                  color: "#FFEE63",
-                  fontFamily: "JetBrains Mono, monospace",
+                  color: "#ffee63",
+                  fontFamily: "Bricolage Grotesque, sans-serif",
                 }}
-                labelStyle={{ color: "#FFEE63", fontWeight: "bold" }}
-                itemStyle={{ color: "#6B728E" }}
+                labelStyle={{ color: "#ffee63", fontWeight: "bold" }}
+                itemStyle={{ color: "#9aa0bd" }}
               />
               <Line
                 type="monotone"
                 dataKey="wpm"
-                stroke="#FFEE63"
+                stroke="#ffee63"
                 strokeWidth={3}
-                dot={{ fill: "#FFEE63", strokeWidth: 2, r: 4 }}
-                activeDot={{ r: 6, fill: "#E94560" }}
+                dot={{ fill: "#ffee63", strokeWidth: 2, r: 4 }}
+                activeDot={{ r: 6, fill: "#ffffff" }}
               />
             </LineChart>
           </ResponsiveContainer>

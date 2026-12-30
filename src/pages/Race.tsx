@@ -211,96 +211,49 @@ export default function Race() {
         <div className="min-h-screen flex flex-col bg-background text-text">
           <Header username={displayName} />
 
-          <main className="flex flex-col items-center flex-1 p-6 gap-4">
-            <h2 className="text-3xl font-bold text-accent">Race</h2>
-            <p className="text-text">Time: {elapsedTime}s</p>
-
-            {loading ? (
-              <div className="w-full max-w-3xl p-8 text-center">
-                <p className="text-accent/60 text-lg">Loading race...</p>
-              </div>
-            ) : !text ? (
-              <div className="w-full max-w-3xl p-8 text-center">
-                <p className="text-accent/60 text-lg">
-                  Waiting for race text...
-                </p>
-              </div>
+          <main className="flex flex-col flex-1 w-full max-w-4xl mx-auto p-6 gap-10">
+            {loading || !text ? (
+              <p className="text-2xl">{loading ? "Loading race…" : "Waiting for race text…"}</p>
             ) : (
-              <div className="w-full max-w-3xl p-4 border border-accent rounded bg-background">
-                {/* Instruction for colors */}
-                <div className="mb-3 p-2 rounded-lg bg-background/50 border border-accent flex justify-center gap-2 text-sm text-text/80">
-                  <span className="font-semibold text-correct">Red</span> =
-                  correct
-                  <span className="font-semibold text-incorrect">Blue</span> =
-                  incorrect
+              <>
+                <div className="flex flex-wrap items-end gap-x-10 gap-y-2" aria-label="Your race stats">
+                  <p><strong className="text-5xl text-accent tabular-nums">{stats.wpm}</strong> wpm</p>
+                  <p><strong className="text-2xl text-correct tabular-nums">{stats.accuracy}%</strong> accuracy</p>
+                  <p><strong className="text-2xl text-correct tabular-nums">{elapsedTime}s</strong> elapsed</p>
                 </div>
 
-                {/* Typing Text */}
-                <p className="mb-3 leading-relaxed text-lg">
-                  {text.split("").map((char, idx) => {
-                    const typedChar = typed[idx];
-                    const colorClass =
-                      idx < typed.length
-                        ? typedChar === char
-                          ? "text-correct"
-                          : "text-incorrect"
-                        : "text-text";
-                    return (
-                      <span key={idx} className={colorClass}>
-                        {char}
-                      </span>
-                    );
-                  })}
+                <div className="flex flex-col gap-5">
+                  {Object.entries(users).map(([id, u]) => (
+                    <PlayerCard
+                      key={id}
+                      username={u.username}
+                      progress={u.progress}
+                      wpm={u.wpm ?? 0}
+                      accuracy={u.accuracy ?? 0}
+                      disqualified={u.disqualified}
+                      dqReason={u.dqReason}
+                      highlight={id === socket.id}
+                    />
+                  ))}
+                </div>
+
+                <p className="passage">
+                  {text.split("").map((char, idx) => (
+                    <span
+                      key={idx}
+                      className={
+                        idx < typed.length
+                          ? typed[idx] === char ? "ok" : "bad"
+                          : idx === typed.length ? "caret" : undefined
+                      }
+                    >
+                      {char}
+                    </span>
+                  ))}
                 </p>
 
-                {/* Textarea */}
-                <TypingArea
-                  typed={typed}
-                  handleTyping={handleTyping}
-                  disqualified={disqualified}
-                />
-              </div>
-            )}
-
-            {/* Stats */}
-            {!loading && text && (
-              <div className="flex gap-6 text-accent">
-                <p>
-                  WPM:{" "}
-                  <strong className="font-bold text-correct">
-                    {stats.wpm}
-                  </strong>
-                </p>
-                <p>
-                  Accuracy:{" "}
-                  <strong className="font-bold text-correct">
-                    {stats.accuracy}%
-                  </strong>
-                </p>
-                <p>
-                  Progress:{" "}
-                  <strong className="font-bold text-correct">
-                    {stats.progress}%
-                  </strong>
-                </p>
-              </div>
-            )}
-
-            {/* Players */}
-            {!loading && (
-              <div className="w-full max-w-md mt-6 flex flex-col gap-2">
-                {Object.entries(users).map(([id, user]) => (
-                  <PlayerCard
-                    key={id}
-                    username={user.username}
-                    progress={user.progress}
-                    wpm={user.wpm ?? 0}
-                    accuracy={user.accuracy ?? 0}
-                    disqualified={user.disqualified}
-                    dqReason={user.dqReason}
-                  />
-                ))}
-              </div>
+                <TypingArea typed={typed} handleTyping={handleTyping} disqualified={disqualified} />
+              </>
             )}
           </main>
         </div>

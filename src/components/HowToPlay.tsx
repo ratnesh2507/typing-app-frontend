@@ -26,14 +26,14 @@ export default function HowToPlay() {
       {/* Trigger Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="px-4 py-2 bg-accent text-background font-mono font-bold rounded-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all hover:cursor-pointer duration-200"
+        className="px-4 py-2 bg-accent text-background font-bold rounded-lg shadow-lg hover:shadow-xl transition-all hover:cursor-pointer duration-200"
       >
-        🎮 How To Play
+        How To Play
       </button>
 
       {/* Modal Overlay */}
       {isOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-10 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           {/* Modal Content */}
           <div
             ref={modalRef}
@@ -44,44 +44,42 @@ export default function HowToPlay() {
               onClick={() => setIsOpen(false)}
               className="absolute top-4 right-4 text-accent font-bold text-xl hover:text-correct transition-colors"
             >
-              ✖️
+              Close
             </button>
 
             {/* Heading with Pixel Cursor */}
-            <h2 className="text-2xl font-bold font-mono text-center mb-2 flex items-center justify-center gap-2">
-              🕹️ How To Play 🕹️
-              <span className="w-3 h-3 bg-accent animate-pulse block"></span>
+            <h2 className="text-2xl font-bold text-center mb-2 flex items-center justify-center gap-2">
+              How To Play
             </h2>
 
-            <ul className="list-disc list-inside font-mono text-sm space-y-2">
+            <ul className="list-disc list-inside text-sm space-y-2">
               <li>
-                Type the displayed text as fast and accurately as possible. ⌨️
+                Type the displayed text as fast and accurately as possible. 
               </li>
-              <li>Each race has a max of 30 words per text. 📝</li>
+              <li>Each race has a max of 30 words per text. </li>
               <li>
                 Do NOT paste text or jump ahead – cheats will be disqualified.
-                ❌
+                
               </li>
-              <li>Maximum allowed WPM: 220. 🚀</li>
-              <li>Finish too quickly and you may get disqualified. ⏱️</li>
+              <li>Maximum allowed WPM: 220. </li>
+              <li>Finish too quickly and you may get disqualified. </li>
               <li>
                 Score is based on <strong>WPM</strong> &{" "}
-                <strong>Accuracy</strong>. 🎯
+                <strong>Accuracy</strong>. 
               </li>
               <li>
                 Join a room, wait for others, start the race, and see the
-                results at the end! 🏁
+                results at the end! 
               </li>
             </ul>
 
-            <p className="text-center font-mono mt-2">
-              Good luck & have fun! 🎉
-              <span className="w-2 h-2 bg-accent inline-block ml-1 animate-pulse"></span>
+            <p className="text-center mt-2">
+              Good luck & have fun!
             </p>
 
             {/* Credit */}
-            <p className="text-center font-mono text-md mt-4 text-accent opacity-70">
-              Made with ❤️ by BVK Ratnesh |{" "}
+            <p className="text-center text-md mt-4 text-accent opacity-70">
+              Made with by BVK Ratnesh |{" "}
               <a
                 href="https://github.com/ratnesh2507"
                 target="_blank"
